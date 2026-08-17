@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIA Express - Menu & Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-orange: #ff6600;
+            --dark-bg: #1a1a1a;
+            --card-bg: #262626;
+            --text-light: #f4f4f4;
+            --text-muted: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 4rem 1rem;
+            border-bottom: 4px solid var(--primary-orange);
+        }
+
+        .logo-area h1 {
+            color: var(--primary-orange);
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 0.5px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .delivery-badge {
+            display: inline-block;
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .nav-btn {
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            background-color: var(--primary-orange);
+            transform: translateY(-2px);
+        }
+
+        .menu-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-orange);
+            border-bottom: 2px solid #333;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #333;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            border-color: var(--primary-orange);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .item-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+            background: rgba(255, 102, 0, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            background-color: #111;
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top: 1px solid #333;
+            margin-top: 4rem;
+        }
+
+        .footer-content h2 {
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .phone-call {
+            display: inline-block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-light);
+            text-decoration: none;
+            margin: 1rem 0;
+            background: var(--card-bg);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--primary-orange);
+        }
+
+        .phone-call:hover {
+            background: var(--primary-orange);
+        }
+
+        @media (max-width: 768px) {
+            .logo-area h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>CIA EXPRESS</h1>
+            <p class="tagline">Cocktail in Action &bull; Follow the Quality</p>
+            <div class="delivery-badge">Smouha Club Delivery Only &bull; 0120 54 55 362</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Category Filter Buttons -->
+        <div class="category-nav">
+            <button class="nav-btn active" onclick="filterMenu('all')">All Menu</button>
+            <button class="nav-btn" onclick="filterMenu('pasta')">Pasta</button>
+            <button class="nav-btn" onclick="filterMenu('meals')">Meals</button>
+            <button class="nav-btn" onclick="filterMenu('burgers')">Burgers</button>
+            <button class="nav-btn" onclick="filterMenu('sandwiches')">Sandwiches</button>
+            <button class="nav-btn" onclick="filterMenu('quesadillas')">Quesadillas & Toasts</button>
+            <button class="nav-btn" onclick="filterMenu('salads')">Salads</button>
+            <button class="nav-btn" onclick="filterMenu('sides')">Sides & Bites</button>
+        </div>
+
+        <!-- PASTA -->
+        <div id="pasta" class="menu-section category-group">
+            <h2 class="section-title">Pasta Selection</h2>
+            <div class="menu-grid">
+                <div class="menu-item"><div class="item-header"><span class="item-name">Pasta Alfredo</span><span class="item-price">150 EGP</span></div><div class="item-desc">Chicken, mushrooms & Alfredo sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Pasta Nargesko</span><span class="item-price">160 EGP</span></div><div class="item-desc">Chicken, mushrooms & signature sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Pasta Bolognese</span><span class="item-price">150 EGP</span></div><div class="item-desc">Chicken, mushrooms & Bolognese sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Pasta Pesto</span><span class="item-price">155 EGP</span></div><div class="item-desc">Chicken, mushrooms & pesto sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">CIA Pasta</span><span class="item-price">170 EGP</span></div><div class="item-desc">Chicken, mushrooms & creamy sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Pasta Arabiata</span><span class="item-price">90 EGP</span></div><div class="item-desc">Tomato sauce, basil & herbs</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Spaghetti Bolognese</span><span class="item-price">150 EGP</span></div><div class="item-desc">Classic Bolognese</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Pasta Cheese</span><span class="item-price">110 EGP</span></div><div class="item-desc">Mozzarella & signature sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Pasta Shrimp</span><span class="item-price">180 EGP</span></div><div class="item-desc">Shrimp with creamy white sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Pasta Original</span><span class="item-price">160 EGP</span></div><div class="item-desc">Our classic CIA pasta</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Crispy Pasta</span><span class="item-price">160 EGP</span></div><div class="item-desc">Crispy chicken with white sauce</div></div>
+            </div>
+        </div>
+
+        <!-- MEALS -->
+        <div id="meals" class="menu-section category-group">
+            <h2 class="section-title">Meals</h2>
+            <div class="menu-grid">
+                <div class="menu-item"><div class="item-header"><span class="item-name">Grilled Chicken</span><span class="item-price">190 EGP</span></div><div class="item-desc">Grilled chicken with rice or pasta</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Crispy</span><span class="item-price">190 EGP</span></div><div class="item-desc">Crispy chicken with rice or pasta</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Pane</span><span class="item-price">190 EGP</span></div><div class="item-desc">Golden chicken pane with rice or pasta</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Cordon Bleu</span><span class="item-price">220 EGP</span></div><div class="item-desc">Stuffed chicken with cheese</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Fajita</span><span class="item-price">200 EGP</span></div><div class="item-desc">Chicken, peppers & onions</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Stroganoff</span><span class="item-price">250 EGP</span></div><div class="item-desc">Tender beef with creamy mushroom sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Shrimp Fajita</span><span class="item-price">250 EGP</span></div><div class="item-desc">Shrimp, peppers & onions</div></div>
+            </div>
+        </div>
+
+        <!-- BURGERS -->
+        <div id="burgers" class="menu-section category-group">
+            <h2 class="section-title">Burgers</h2>
+            <div class="menu-grid">
+                <div class="menu-item"><div class="item-header"><span class="item-name">Cheese Burger</span><span class="item-price">120 EGP</span></div><div class="item-desc">Classic CIA cheese burger</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Mushroom Burger</span><span class="item-price">110 EGP</span></div><div class="item-desc">Mushroom, cheese & signature sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">BBQ Burger</span><span class="item-price">130 EGP</span></div><div class="item-desc">BBQ sauce, cheese & juicy patty</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Burger</span><span class="item-price">120 EGP</span></div><div class="item-desc">Crispy chicken, cheese & sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">CIA Burger</span><span class="item-price">160 EGP</span></div><div class="item-desc">Our signature CIA burger</div></div>
+            </div>
+        </div>
+
+        <!-- SANDWICHES -->
+        <div id="sandwiches" class="menu-section category-group">
+            <h2 class="section-title">Sandwiches</h2>
+            <div class="menu-grid">
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Crispy</span><span class="item-price">110 EGP</span></div><div class="item-desc">Crispy chicken, cheese & signature sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Pane</span><span class="item-price">110 EGP</span></div><div class="item-desc">Crispy chicken with cheese & mayo</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Cordon Bleu</span><span class="item-price">120 EGP</span></div><div class="item-desc">Chicken cordon bleu with cheese</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Parmesan</span><span class="item-price">120 EGP</span></div><div class="item-desc">Chicken, mozzarella & parmesan</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Grilled Chicken</span><span class="item-price">110 EGP</span></div><div class="item-desc">Grilled chicken with fresh vegetables</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Pesto</span><span class="item-price">120 EGP</span></div><div class="item-desc">Chicken, pesto & cheese</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Fajita</span><span class="item-price">130 EGP</span></div><div class="item-desc">Chicken, peppers & onion</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Turkey Cheese Panini</span><span class="item-price">110 EGP</span></div><div class="item-desc">Turkey, cheese & panini sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Tuna Sandwich</span><span class="item-price">120 EGP</span></div><div class="item-desc">Tuna, lettuce, tomato & creamy sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Hot Dog</span><span class="item-price">80 EGP</span></div><div class="item-desc">Hot dog with signature sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Shrimp Fajita</span><span class="item-price">150 EGP</span></div><div class="item-desc">Shrimp, peppers & onion</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Shrimp Panini</span><span class="item-price">150 EGP</span></div><div class="item-desc">Shrimp, cheese & panini sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Philly Steak</span><span class="item-price">150 EGP</span></div><div class="item-desc">Beef, cheese, peppers & onion</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Roast Beef</span><span class="item-price">150 EGP</span></div><div class="item-desc">Roast beef, cheese & signature sauce</div></div>
+            </div>
+        </div>
+
+        <!-- QUESADILLAS & TOASTS -->
+        <div id="quesadillas" class="menu-section category-group">
+            <h2 class="section-title">Quesadillas & Toasts</h2>
+            <div class="menu-grid">
+                <div class="menu-item"><div class="item-header"><span class="item-name">Original Quesadilla</span><span class="item-price">140 EGP</span></div><div class="item-desc">Chicken & melted cheese</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Turkey Mushroom Quesadilla</span><span class="item-price">120 EGP</span></div><div class="item-desc">Turkey, mushrooms & cheese</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Mix Cheese Quesadilla</span><span class="item-price">100 EGP</span></div><div class="item-desc">A rich mix of melted cheeses</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Quesadilla</span><span class="item-price">150 EGP</span></div><div class="item-desc">Chicken & signature sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Shrimp Quesadilla</span><span class="item-price">200 EGP</span></div><div class="item-desc">Shrimp & signature sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Avocado Mozzarella Toast</span><span class="item-price">90 EGP</span></div><div class="item-desc">Avocado, mozzarella & fresh toppings</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Grilled Cheese Toast</span><span class="item-price">120 EGP</span></div><div class="item-desc">Grilled cheese with CIA seasoning</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Mix Cheddar Toast</span><span class="item-price">90 EGP</span></div><div class="item-desc">Chicken, mixed cheese & cheddar</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Salami Cheese Toast</span><span class="item-price">90 EGP</span></div><div class="item-desc">Salami, cheese & signature sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Turkey Cheddar Toast</span><span class="item-price">120 EGP</span></div><div class="item-desc">Turkey, cheddar & signature sauce</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Club Sandwich Toast</span><span class="item-price">140 EGP</span></div><div class="item-desc">Club-style toast with CIA fillings</div></div>
+            </div>
+        </div>
+
+        <!-- SALADS -->
+        <div id="salads" class="menu-section category-group">
+            <h2 class="section-title">Salads</h2>
+            <div class="menu-grid">
+                <div class="menu-item"><div class="item-header"><span class="item-name">Classic Caesar Salad</span><span class="item-price">60 EGP</span></div><div class="item-desc">Crisp lettuce, Caesar dressing & parmesan</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Caesar Salad</span><span class="item-price">120 EGP</span></div><div class="item-desc">Chicken, lettuce, parmesan & dressing</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Crispy Chicken Salad</span><span class="item-price">130 EGP</span></div><div class="item-desc">Crispy chicken & fresh vegetables</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Shrimp Caesar Salad</span><span class="item-price">150 EGP</span></div><div class="item-desc">Shrimp, lettuce, parmesan & dressing</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Mixed Chicken Salad</span><span class="item-price">100 EGP</span></div><div class="item-desc">Chicken, fresh vegetables & dressing</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Greek Salad</span><span class="item-price">120 EGP</span></div><div class="item-desc">Fresh vegetables, feta & dressing</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Beef Rolls Salad</span><span class="item-price">150 EGP</span></div><div class="item-desc">Beef rolls, vegetables & CIA dressing</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Cobb Salad</span><span class="item-price">150 EGP</span></div><div class="item-desc">Chicken, bacon, vegetables & dressing</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">CIA Salad</span><span class="item-price">150 EGP</span></div><div class="item-desc">Chicken, corn, vegetables & dressing</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Avocado Salad</span><span class="item-price">150 EGP</span></div><div class="item-desc">Avocado, vegetables & fresh dressing</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Rocca Salad</span><span class="item-price">110 EGP</span></div><div class="item-desc">Rocca, parmesan & fresh vegetables</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Tuna Salad</span><span class="item-price">150 EGP</span></div><div class="item-desc">Tuna, vegetables & signature dressing</div></div>
+            </div>
+        </div>
+
+        <!-- SIDES -->
+        <div id="sides" class="menu-section category-group">
+            <h2 class="section-title">Sides & Bites</h2>
+            <div class="menu-grid">
+                <div class="menu-item"><div class="item-header"><span class="item-name">Mozzarella Sticks</span><span class="item-price">65 EGP</span></div><div class="item-desc">Golden mozzarella sticks</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Cheese Fries</span><span class="item-price">55 EGP</span></div><div class="item-desc">Fries with melted cheese</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Fries</span><span class="item-price">35 EGP</span></div><div class="item-desc">Crispy golden fries</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Salami Texas Fries</span><span class="item-price">80 EGP</span></div><div class="item-desc">Fries, salami & cheese</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Mushroom Texas Fries</span><span class="item-price">110 EGP</span></div><div class="item-desc">Fries, mushrooms & cheese</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Strips</span><span class="item-price">75 EGP</span></div><div class="item-desc">Chicken strips</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Cheese Fries</span><span class="item-price">125 EGP</span></div><div class="item-desc">Fries, chicken & cheese</div></div>
+                <div class="menu-item"><div class="item-header"><span class="item-name">Chicken Wings</span><span class="item-price">100 EGP</span></div><div class="item-desc">Crispy chicken wings</div></div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h2>Ready to Order?</h2>
+            <p>Fast. Fresh. Full of Flavor.</p>
+            <a href="tel:01205455362" class="phone-call">📞 0120 54 55 362</a>
+            <p style="color: var(--text-muted); margin-top: 1rem;">Smouha Club Delivery Only</p>
+        </div>
+    </footer>
+
+    <script>
+        function filterMenu(categoryId) {
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const groups = document.querySelectorAll('.category-group');
+            groups.forEach(group => {
+                if (categoryId === 'all' || group.id === categoryId) {
+                    group.style.display = 'block';
+                } else {
+                    group.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
